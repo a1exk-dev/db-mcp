@@ -1,0 +1,21 @@
+{
+  "name": "db-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "bun run --sequential --no-exit-on-error typecheck test",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=26.4"
+  },
+  "packageManager": "bun@1.4.5"
+}
