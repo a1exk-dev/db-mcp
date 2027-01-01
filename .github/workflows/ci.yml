@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop' }}
+
+# GitHub counts a skipped job as a passed required check. Thus each job gives the
+# required name `check` only when its condition is true.
+# Each job writes its condition in `if:` and again in `name:`. When you change one copy,
+# change the other copy to the same text. A job context cannot share an expression,
+# and a separate job that computes the conditions adds a runner to each event.
+jobs:
+  check:
+    # Each push, and a fork pull request that is not a draft. A same-repo pull request
+    # gets `check` from the push run on the same commit.
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name != github.repository &&
+      !github.event.pull_request.draft)
+    name: >-
+      ${{ (github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name != github.repository &&
+      !github.event.pull_request.draft)) && 'check' || 'check (skipped)' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
