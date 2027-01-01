@@ -64,6 +64,13 @@
       "source": "a1exk-dev/agent-context",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "b6ac55db8e4d880695f2a5f03dc39e9facf0e839",
+      "computedHash": "48b10cd4340170104779e01ccabc54210976cf2366c556a0ec31e91275e3b20a",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "implement-spec": {
       "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "computedHash": "e7c9931a6b11f437d035be6138870be99e924ff717b5c568e80b4252cf316a2e",
